@@ -5,13 +5,14 @@
         xmlns:System="clr-namespace:System;assembly=mscorlib"
         xmlns:local="clr-namespace:NoodleManagerX"
         xmlns:converters="clr-namespace:NoodleManagerX.Converters"
+        xmlns:svg="clr-namespace:Avalonia.Svg.Skia;assembly=Svg.Controls.Skia.Avalonia"
         mc:Ignorable="d" d:DesignWidth="950" d:DesignHeight="622"
         Width="950" Height="622"
         x:Class="NoodleManagerX.MainWindow"
-        HasSystemDecorations="False"
-        Icon="resm:NoodleManagerX.Assets.Included.icon-nm.ico"
+        WindowDecorations="None"
+        Icon="avares://NoodleManagerX/Assets/Included/icon-nm.ico"
         Title="NoodleManagerX"
-				FontFamily="resm:NoodleManagerX.Assets.Fonts?assembly=NoodleManagerX#Noto Sans">
+				FontFamily="avares://NoodleManagerX/Assets/Fonts#Noto Sans">
 
 	<!--<Window.Background>
 		<ImageBrush Source="C:\Users\Max\Downloads\Test.jpg" Stretch="Fill" />
@@ -135,7 +136,7 @@
 			<Setter Property="Margin" Value="10,0,10,0"/>
 			<Setter Property="FontWeight" Value="Bold"/>
 			<Setter Property="FontSize" Value="20"/>
-			<Setter Property="ClickMode" Value="1"/>
+			<Setter Property="ClickMode" Value="Press"/>
 		</Style>
 
 		<!--Style for minimize, maximize, close-->
@@ -270,7 +271,7 @@
     </Style>
 
 		<!--Some general settings for the SVGs-->
-		<Style Selector="Svg">
+		<Style Selector="svg|Svg">
 			<Setter Property="EnableCache" Value="True"/>
 			<Setter Property="UseLayoutRounding" Value="True"/>
 		</Style>
@@ -372,14 +373,18 @@
 									</Grid>
 								</Grid>
 								<!--v stats, icons v-->
-								<Grid Grid.Column="1" RowDefinitions="auto,auto,auto" ColumnDefinitions="*,auto" VerticalAlignment="Center">
-									<TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding upvote_count}" Classes="Downloaded DynamicText" FontSize="20" TextAlignment="Right"/>
+								<Grid Grid.Column="1" RowDefinitions="auto,auto,auto" ColumnDefinitions="1,auto" VerticalAlignment="Center">
+									<Canvas Grid.Column="0" Grid.Row="0" Height="27" VerticalAlignment="Center" ClipToBounds="False">
+										<TextBlock Canvas.Right="0" Text="{Binding upvote_count}" Classes="Downloaded" FontSize="20"/>
+									</Canvas>
 									<Path Grid.Column="1" Grid.Row="0" Height="10" Fill="{Binding Path=downloaded, Converter={StaticResource BoolColorConverter}, ConverterParameter=DownloadedColor|NotDownloadedColor}">
 										<Path.Data>
 											<PathGeometry Figures="M 6.6152344 0 A 0.9261326 0.9261326 0 0 0 5.9375 0.29296875 L 0.25 6.3789062 A 0.92603999 0.92603999 0 0 0 0.29296875 7.6875 0.92603999 0.92603999 0 0 0 1.6035156 7.6445312 L 6.6152344 2.2832031 11.626953 7.6445312 A 0.92603999 0.92603999 0 0 0 12.935547 7.6875 0.92603999 0.92603999 0 0 0 12.980469 6.3789062 L 7.2910156 0.29296875 A 0.9261326 0.9261326 0 0 0 6.6152344 0 Z" FillRule="NonZero"/>
 										</Path.Data>
 									</Path>
-									<TextBlock Grid.Column="0" Grid.Row="1" Text="{Binding downvote_count}" Classes="Downloaded DynamicText" FontSize="20" TextAlignment="Right"/>
+									<Canvas Grid.Column="0" Grid.Row="1" Height="27" VerticalAlignment="Center" ClipToBounds="False">
+										<TextBlock Canvas.Right="0" Text="{Binding downvote_count}" Classes="Downloaded" FontSize="20"/>
+									</Canvas>
 									<Path Grid.Column="1" Grid.Row="1" Height="10" Fill="{Binding Path=downloaded, Converter={StaticResource BoolColorConverter}, ConverterParameter=DownloadedColor|NotDownloadedColor}">
 										<Path.Data>
 											<PathGeometry Figures="M 6.6152344 0 A 0.9261326 0.9261326 0 0 0 5.9375 0.29296875 L 0.25 6.3789062 A 0.92603999 0.92603999 0 0 0 0.29296875 7.6875 0.92603999 0.92603999 0 0 0 1.6035156 7.6445312 L 6.6152344 2.2832031 11.626953 7.6445312 A 0.92603999 0.92603999 0 0 0 12.935547 7.6875 0.92603999 0.92603999 0 0 0 12.980469 6.3789062 L 7.2910156 0.29296875 A 0.9261326 0.9261326 0 0 0 6.6152344 0 Z" FillRule="NonZero"/>
@@ -388,7 +393,9 @@
 											<RotateTransform Angle="180"/>
 										</Path.RenderTransform>
 									</Path>
-									<TextBlock Grid.Column="0" Grid.Row="2" Text="{Binding download_count}" Classes="Downloaded DynamicText" FontSize="20" TextAlignment="Right"/>
+									<Canvas Grid.Column="0" Grid.Row="2" Height="27" VerticalAlignment="Center" ClipToBounds="False">
+										<TextBlock Canvas.Right="0" Text="{Binding download_count}" Classes="Downloaded" FontSize="20"/>
+									</Canvas>
 									<Button Grid.Column="1" Grid.Row="2" Classes="BlankButton" Height="30" Margin="10,0,10,0" Command="{Binding downloadCommand}">
 										<Path>
 											<Path.Fill>
@@ -538,7 +545,7 @@
 		<Grid Grid.Row="0" Height="70" Background="{StaticResource TabBarColor}" Name="BlackBar"
 			  ColumnDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,*,auto">
 
-			<Svg Path="resm:NoodleManagerX.Assets.Included.NoodleManagerLogo.svg" Grid.Column="0" Margin="12,12,20,12"/>
+			<svg:Svg Path="avares://NoodleManagerX/Assets/Included/NoodleManagerLogo.svg" Grid.Column="0" Margin="12,12,20,12"/>
 
 			<!--Tab header buttons-->
 			<Button Grid.Column="1" Classes="BlankButton Tab" Content="MAPS" Command="{Binding tabSelectCommand}" CommandParameter="0"
@@ -618,8 +625,8 @@
 			<!--Search-->
 			<Grid Grid.Column="1" ColumnDefinitions="auto,auto">
 				<StackPanel Grid.Column="0" VerticalAlignment="Center">
-					<TextBox Watermark="Search" Width="200" FontSize="15" Margin="0,0,6,0" Background="{StaticResource ControlHeaderColor}" BorderThickness="0" CaretBrush="{StaticResource CaretColor}" Text="{Binding searchText}" Name="SearchBox"/>
-					<Svg Path="resm:NoodleManagerX.Assets.icons.searchbar.svg" Height="2" Width="200" Stretch="Fill"/>
+					<TextBox PlaceholderText="Search" Width="200" FontSize="15" Margin="0,0,6,0" Background="{StaticResource ControlHeaderColor}" BorderThickness="0" CaretBrush="{StaticResource CaretColor}" Text="{Binding searchText}" Name="SearchBox"/>
+					<svg:Svg Path="avares://NoodleManagerX/Assets/Included/searchbar.svg" Height="2" Width="200" Stretch="Fill"/>
 				</StackPanel>
 				<Button Grid.Column="1" Classes="BlankButton" Height="22" ToolTip.Tip="Search" Command="{Binding searchCommand}">
 					<Path Fill="{StaticResource ControlColor}">
@@ -638,7 +645,7 @@
 					<ComboBoxItem Name="name" IsVisible="{Binding Path=selectedTabIndex, Converter={StaticResource EqualsConverter}, ConverterParameter=1-2-3-4}">Title</ComboBoxItem>
 					<ComboBoxItem Name="artist" IsVisible="{Binding Path=selectedTabIndex, Converter={StaticResource EqualsConverter}, ConverterParameter=0}">Artist</ComboBoxItem>
 					<ComboBoxItem Name="mapper" IsVisible="{Binding Path=selectedTabIndex, Converter={StaticResource EqualsConverter}, ConverterParameter=0}">Mapper</ComboBoxItem>
-					<ComboBoxItem Name="user.username" IsVisible="{Binding Path=selectedTabIndex, Converter={StaticResource EqualsConverter}, ConverterParameter=1-2-3-4}">Creator</ComboBoxItem>
+					<ComboBoxItem Name="user_username" Tag="user.username" IsVisible="{Binding Path=selectedTabIndex, Converter={StaticResource EqualsConverter}, ConverterParameter=1-2-3-4}">Creator</ComboBoxItem>
 				</ComboBox>
 				<ComboBox Grid.Column="1" Classes="BlankBox" ToolTip.Tip="Song Difficulty" SelectedIndex="{Binding selectedDifficultyIndex}" SelectedItem="{Binding Path=selectedDifficulty, Mode=OneWayToSource}"
 						  IsVisible="{Binding Path=selectedTabIndex, Converter={StaticResource EqualsConverter}, ConverterParameter=0}">
@@ -716,23 +723,23 @@
 		<Grid Grid.Row="3" Margin="10,0,10,10">
       <!-- Maps tab -->
 			<Grid IsVisible="{Binding Path=selectedTabIndex, Converter={StaticResource EqualsConverter}, ConverterParameter=0}">
-				<ListBox Items="{Binding Path=maps}" Classes="MyListBox MyListBoxSmall ContentItem"/>
+				<ListBox ItemsSource="{Binding Path=maps}" Classes="MyListBox MyListBoxSmall ContentItem"/>
 			</Grid>
       <!-- Playlists tab -->
       <Grid IsVisible="{Binding Path=selectedTabIndex, Converter={StaticResource EqualsConverter}, ConverterParameter=1}">
-				<ListBox Items="{Binding Path=playlists}" Classes="MyListBox MyListBoxSmall ContentItem"/>
+				<ListBox ItemsSource="{Binding Path=playlists}" Classes="MyListBox MyListBoxSmall ContentItem"/>
 			</Grid>
       <!-- Stages tab -->
       <Grid IsVisible="{Binding Path=selectedTabIndex, Converter={StaticResource EqualsConverter}, ConverterParameter=2}">
-				<ListBox Items="{Binding Path=stages}" Classes="MyListBox MyListBoxBig ContentItem"/>
+				<ListBox ItemsSource="{Binding Path=stages}" Classes="MyListBox MyListBoxBig ContentItem"/>
 			</Grid>
       <!-- Avatars tab -->
       <Grid IsVisible="{Binding Path=selectedTabIndex, Converter={StaticResource EqualsConverter}, ConverterParameter=3}">
-				<ListBox Items="{Binding Path=avatars}" Classes="MyListBox MyListBoxBig ContentItem"/>
+				<ListBox ItemsSource="{Binding Path=avatars}" Classes="MyListBox MyListBoxBig ContentItem"/>
 			</Grid>
       <!-- Mods tab -->
 			<Grid IsVisible="{Binding Path=selectedTabIndex, Converter={StaticResource EqualsConverter}, ConverterParameter=4}">
-        <ListBox Items="{Binding Path=mods}" Classes="MyListBox MyListBoxSmallNoControlHeader ModItem"/>
+        <ListBox ItemsSource="{Binding Path=mods}" Classes="MyListBox MyListBoxSmallNoControlHeader ModItem"/>
 			</Grid>
 			<!-- Tools tab -->
       <Grid IsVisible="{Binding Path=selectedTabIndex, Converter={StaticResource EqualsConverter}, ConverterParameter=5}">

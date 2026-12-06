@@ -1,5 +1,4 @@
 ﻿using Avalonia.Threading;
-using DynamicData;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -51,7 +50,10 @@ namespace NoodleManagerX.Models
                         }
                     }
                 }
-                MainViewModel.s_instance.localItems.Remove(remove);
+                foreach (LocalItem item in remove)
+                {
+                    MainViewModel.s_instance.localItems.Remove(item);
+                }
 
 
                 int i = 0;
@@ -134,9 +136,10 @@ namespace NoodleManagerX.Models
                         {
                             Dictionary<string, string> queries = queryFields;
 
-                            if (!String.IsNullOrEmpty(MainViewModel.s_instance.selectedSearchParameter?.Name) && MainViewModel.s_instance.selectedSearchParameter.Name != "all")
+                            string searchParameter = MainViewModel.s_instance.selectedSearchParameter?.Tag as string ?? MainViewModel.s_instance.selectedSearchParameter?.Name;
+                            if (!String.IsNullOrEmpty(searchParameter) && searchParameter != "all")
                             {
-                                queries = new Dictionary<string, string>() { { MainViewModel.s_instance.selectedSearchParameter.Name, "$contL" } };
+                                queries = new Dictionary<string, string>() { { searchParameter, "$contL" } };
                             }
 
                             query =
@@ -219,7 +222,10 @@ namespace NoodleManagerX.Models
 
                         await Dispatcher.UIThread.InvokeAsync(() =>
                         {
-                            MainViewModel.s_instance.items.AddRange(tmp);
+                            foreach (GenericItem item in tmp)
+                            {
+                                MainViewModel.s_instance.items.Add(item);
+                            }
                         });
 
                         //parallel.foreach is not necessary but seems more robust against changing collections, maybe with the list copy no more errors?
@@ -328,9 +334,12 @@ namespace NoodleManagerX.Models
 
         public void Clear()
         {
-            var tmp = MainViewModel.s_instance.items.Where(x => x.itemType != itemType);
+            var tmp = MainViewModel.s_instance.items.Where(x => x.itemType != itemType).ToList();
             MainViewModel.s_instance.items.Clear();
-            MainViewModel.s_instance.items.AddRange(tmp);
+            foreach (GenericItem item in tmp)
+            {
+                MainViewModel.s_instance.items.Add(item);
+            }
         }
     }
 }

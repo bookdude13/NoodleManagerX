@@ -2,13 +2,13 @@
 using Avalonia.Threading;
 using ImageMagick;
 using ReactiveUI;
-using ReactiveUI.Fody.Helpers;
+using ReactiveUI.Primitives;
+using ReactiveUI.SourceGenerators;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Mime;
-using System.Reactive;
 using System.Reflection;
 using System.Runtime.Serialization;
 using System.Threading;
@@ -21,7 +21,7 @@ using Stream = System.IO.Stream;
 namespace NoodleManagerX.Models
 {
     [DataContract]
-    public abstract class GenericItem : ReactiveObject
+    public abstract partial class GenericItem : ReactiveObject
     {
         public const int maxDeleteAttempts = 5;
 
@@ -38,13 +38,13 @@ namespace NoodleManagerX.Models
         [DataMember] public string description { get; set; }
         [DataMember] public string filename { get; set; }
         [DataMember] public string filename_original { get; set; }
-        [Reactive] public Bitmap cover_bmp { get; set; }
-        [Reactive] public bool selected { get; set; }
-        [Reactive] public bool downloading { get; set; } = false;
-        [Reactive] public bool downloaded { get; set; } = false;
-        [Reactive] public bool blacklisted { get; set; } = false;
-        [Reactive] public bool needsUpdate { get; set; } = false;
-        [Reactive] public bool visible { get; set; } = true;
+        [Reactive] public partial Bitmap cover_bmp { get; set; }
+        [Reactive] public partial bool selected { get; set; }
+        [Reactive] public partial bool downloading { get; set; }
+        [Reactive] public partial bool downloaded { get; set; }
+        [Reactive] public partial bool blacklisted { get; set; }
+        [Reactive] public partial bool needsUpdate { get; set; }
+        [Reactive] public partial bool visible { get; set; }
         [DataMember] public string name { get; set; }
         [DataMember] public User user { get; set; }
         public GenericHandler handler
@@ -76,14 +76,15 @@ namespace NoodleManagerX.Models
 
         public DateTime updatedAt { get; set; }
 
-        public ReactiveCommand<Unit, Unit> downloadCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> deleteCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> downloadCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> deleteCommand { get; set; }
 
         public int downloadAttempts = 0;
 
 
         public GenericItem()
         {
+            visible = true;
             SetupCommands();
         }
 

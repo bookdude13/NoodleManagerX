@@ -1,11 +1,11 @@
 ﻿using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using ReactiveUI;
-using ReactiveUI.Fody.Helpers;
+using ReactiveUI.Primitives;
+using ReactiveUI.SourceGenerators;
 using System;
 using System.Collections.Generic;
 using System.IO.Compression;
-using System.Reactive;
 using System.Reflection;
 using System.Runtime.Serialization;
 using System.Threading.Tasks;
@@ -76,7 +76,7 @@ namespace NoodleManagerX.Models
     }
 
     [DataContract]
-    class MapItem : GenericItem
+    partial class MapItem : GenericItem
     {
         public override string target { get; set; } = "CustomSongs";
         public override ItemType itemType { get; set; } = ItemType.Map;
@@ -88,8 +88,8 @@ namespace NoodleManagerX.Models
         [DataMember] public string[] difficulties { get; set; }
         [DataMember] public string hash { get; set; }
         [DataMember] public string youtube_url { get; set; }
-        [Reactive] public bool playing { get; set; } = false;
-        public ReactiveCommand<Unit, Unit> playPreviewCommand { get; set; }
+        [Reactive] public partial bool playing { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> playPreviewCommand { get; set; }
 
         public override string display_title
         {
