@@ -1,4 +1,5 @@
-﻿using Avalonia.Data.Converters;
+﻿using Avalonia;
+using Avalonia.Data.Converters;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -54,7 +55,7 @@ namespace NoodleManagerX.Converters
                 return MainWindow.GetBrush("DifficultyInactiveDownloadedColor");
             }
 
-            if (values[0].GetType() == typeof(Avalonia.UnsetValueType) || values[1].GetType() == typeof(Avalonia.UnsetValueType))
+            if (values[0] == AvaloniaProperty.UnsetValue || values[1] == AvaloniaProperty.UnsetValue)
             {
                 return MainWindow.GetBrush("DifficultyInactiveDownloadedColor");
             }
@@ -147,7 +148,7 @@ namespace NoodleManagerX.Converters
             string[] paths = ((string)parameter).Split("|");
             if (paths.Length != 4) throw new ArgumentOutOfRangeException(nameof(paths));
 
-            if (values[0].GetType() == typeof(Avalonia.UnsetValueType) || values[1].GetType() == typeof(Avalonia.UnsetValueType))
+            if (values[0] == AvaloniaProperty.UnsetValue || values[1] == AvaloniaProperty.UnsetValue)
             {
                 return paths[1];
             }
@@ -222,7 +223,7 @@ namespace NoodleManagerX.Converters
             string[] colors = ((string)parameter).Split("|");
             if (colors.Length != 4) throw new ArgumentOutOfRangeException(nameof(colors));
 
-            if (values[0].GetType() == typeof(Avalonia.UnsetValueType) || values[1].GetType() == typeof(Avalonia.UnsetValueType))
+            if (values[0] == AvaloniaProperty.UnsetValue || values[1] == AvaloniaProperty.UnsetValue)
             {
                 return MainWindow.GetBrush(colors[1]);
             }

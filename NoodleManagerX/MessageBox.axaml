@@ -6,7 +6,7 @@
         x:Class="MsgBox.MessageBox" SizeToContent="WidthAndHeight" CanResize="False">
 	<Window.Styles>
 		<Style Selector="TextBlock">
-			<Setter Property="FontFamily" Value="resm:NoodleManagerX.Assets.Fonts?assembly=NoodleManagerX#Noto Sans"/>
+			<Setter Property="FontFamily" Value="avares://NoodleManagerX/Assets/Fonts#Noto Sans"/>
 		</Style>
 	</Window.Styles>
   <StackPanel HorizontalAlignment="Center">

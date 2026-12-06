@@ -1,5 +1,4 @@
 ﻿using Avalonia.Threading;
-using DynamicData;
 using Newtonsoft.Json;
 using NoodleManagerX.Models;
 using NoodleManagerX.Models.Mods;
@@ -117,7 +116,10 @@ namespace NoodleManagerX.Mods
                 await Dispatcher.UIThread.InvokeAsync(() =>
                 {
                     MainViewModel.s_instance.numberOfPages = 1;
-                    MainViewModel.s_instance.items.AddRange(modItems);
+                    foreach (ModItem modItem in modItems)
+                    {
+                        MainViewModel.s_instance.items.Add(modItem);
+                    }
                 });
 
                 //parallel.foreach is not necessary but seems more robust against changing collections, maybe with the list copy no more errors?

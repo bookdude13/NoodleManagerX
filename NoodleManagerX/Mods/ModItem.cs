@@ -19,12 +19,12 @@ using Newtonsoft.Json;
 using System.IO.Compression;
 using Path = System.IO.Path;
 using System.Data.SqlTypes;
-using ReactiveUI.Fody.Helpers;
+using ReactiveUI.SourceGenerators;
 
 namespace NoodleManagerX.Mods
 {
     [DataContract]
-    class ModItem : GenericItem
+    partial class ModItem : GenericItem
     {
         public override string target { get; set; } = @"..\Mods";
         public override ItemType itemType { get; set; } = ItemType.Mod;
@@ -33,8 +33,8 @@ namespace NoodleManagerX.Mods
 
         [DataMember] public ModInfo ModInfo { get; private set; }
         [DataMember] public ModVersion SelectedVersion { get; private set; }
-        [Reactive] public string DisplayVersion { get; private set; }
-        [Reactive] public bool CanDelete { get; private set; } = true;
+        [Reactive] public partial string DisplayVersion { get; private set; }
+        [Reactive] public partial bool CanDelete { get; private set; }
 
         [DataMember]
         public ModVersion ResolvedVersion
@@ -61,6 +61,7 @@ namespace NoodleManagerX.Mods
 
         public ModItem(ModInfo modInfo, ModVersion installedVersion, Dictionary<string, ModVersion> resolvedVersions)
         {
+            this.CanDelete = true;
             this.ModInfo = modInfo;
             this.ResolvedVersions = resolvedVersions;
             SelectVersion(installedVersion);

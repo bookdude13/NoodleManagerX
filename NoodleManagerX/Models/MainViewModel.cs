@@ -1,8 +1,8 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
-using DynamicData;
 using Microsoft.Win32;
 using MsgBox;
 using Newtonsoft.Json;
@@ -10,8 +10,9 @@ using NoodleManagerX.Models.Playlists;
 using NoodleManagerX.Models.Stages;
 using NoodleManagerX.Mods;
 using ReactiveUI;
-using ReactiveUI.Fody.Helpers;
-using SharpAdbClient;
+using ReactiveUI.Binding;
+using ReactiveUI.Primitives;
+using ReactiveUI.SourceGenerators;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -19,8 +20,6 @@ using System.Collections.Specialized;
 using System.Diagnostics;
 using System.Linq;
 using System.Net;
-using System.Reactive;
-using System.Reactive.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -32,7 +31,7 @@ using Stream = System.IO.Stream;
 
 namespace NoodleManagerX.Models
 {
-    class MainViewModel : ReactiveObject
+    partial class MainViewModel : ReactiveObject
     {
         // Has a pre-build step to build the UpdateHelper and put it in Resources.
         //dotnet publish /p:Configuration=Release /p:PublishProfile=Windows_x64 .\NoodleManagerX\NoodleManagerX.csproj
@@ -52,50 +51,50 @@ namespace NoodleManagerX.Models
         public const int TAB_AVATARS = 3;
         public const int TAB_MODS = 4;
 
-        [Reactive] private string version { get; set; } = "V2.0.0";
+        [Reactive] public partial string version { get; set; }
 
         public static MainViewModel s_instance;
 
-        [Reactive] public Settings settings { get; set; } = new Settings();
+        [Reactive] public partial Settings settings { get; set; }
 
-        [Reactive] public int selectedTabIndex { get; set; } = TAB_MAPS;
-        [Reactive] public int currentPage { get; set; } = 1;
-        [Reactive] public int numberOfPages { get; set; } = 1;
-        [Reactive] public string searchText { get; set; } = "";
+        [Reactive] public partial int selectedTabIndex { get; set; }
+        [Reactive] public partial int currentPage { get; set; }
+        [Reactive] public partial int numberOfPages { get; set; }
+        [Reactive] public partial string searchText { get; set; }
         public string lastSearchText = "";
 
-        [Reactive] public ComboBoxItem selectedSearchParameter { get; set; }
-        [Reactive] public ComboBoxItem selectedDifficulty { get; set; }
-        [Reactive] public ComboBoxItem selectedSortMethod { get; set; }
-        [Reactive] public ComboBoxItem selectedSortOrder { get; set; }
-        [Reactive] public int selectedSearchParameterIndex { get; set; } = 0;
-        [Reactive] public int selectedDifficultyIndex { get; set; } = 0;
-        [Reactive] public int selectedSortMethodIndex { get; set; } = 0;
-        [Reactive] public int selectedSortOrderIndex { get; set; } = 0;
-        [Reactive] private string synthDirectory { get; set; }
-        [Reactive] public bool directoryValid { get; set; }
-        [Reactive] public int progress { get; set; } = 0;
-        [Reactive] public string progressText { get; set; } = null;
-        [Reactive] public bool questConnected { get; set; } = false;
-        [Reactive] public bool updatingLocalItems { get; set; } = false;
-        [Reactive] public int previewVolume { get; set; } = 50;
+        [Reactive] public partial ComboBoxItem selectedSearchParameter { get; set; }
+        [Reactive] public partial ComboBoxItem selectedDifficulty { get; set; }
+        [Reactive] public partial ComboBoxItem selectedSortMethod { get; set; }
+        [Reactive] public partial ComboBoxItem selectedSortOrder { get; set; }
+        [Reactive] public partial int selectedSearchParameterIndex { get; set; }
+        [Reactive] public partial int selectedDifficultyIndex { get; set; }
+        [Reactive] public partial int selectedSortMethodIndex { get; set; }
+        [Reactive] public partial int selectedSortOrderIndex { get; set; }
+        [Reactive] public partial string synthDirectory { get; set; }
+        [Reactive] public partial bool directoryValid { get; set; }
+        [Reactive] public partial int progress { get; set; }
+        [Reactive] public partial string progressText { get; set; }
+        [Reactive] public partial bool questConnected { get; set; }
+        [Reactive] public partial bool updatingLocalItems { get; set; }
+        [Reactive] public partial int previewVolume { get; set; }
 
-        public ReactiveCommand<Unit, Unit> minimizeCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> toggleFullscreenCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> closeCommand { get; set; }
-        public ReactiveCommand<string, Unit> tabSelectCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> pageUpCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> pageDownCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> searchCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> getAllCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> getPageCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> selectDirectoryCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> connectQuestCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> openLogsCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> twitterCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> githubCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> twitchCommand { get; set; }
-        public ReactiveCommand<Unit, Unit> youtubeCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> minimizeCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> toggleFullscreenCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> closeCommand { get; set; }
+        public ReactiveCommand<string, RxVoid> tabSelectCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> pageUpCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> pageDownCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> searchCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> getAllCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> getPageCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> selectDirectoryCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> connectQuestCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> openLogsCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> twitterCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> githubCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> twitchCommand { get; set; }
+        public ReactiveCommand<RxVoid, RxVoid> youtubeCommand { get; set; }
 
         public ObservableCollection<GenericItem> items { get; set; } = new ObservableCollection<GenericItem>();
         public ObservableCollection<string> blacklist { get; set; } = new ObservableCollection<string>();
@@ -106,9 +105,6 @@ namespace NoodleManagerX.Models
         public ObservableCollection<AvatarItem> avatars { get; private set; } = new ObservableCollection<AvatarItem>();
         public ObservableCollection<ModItem> mods { get; private set; } = new ObservableCollection<ModItem>();
         public List<LocalItem> localItems { get; set; } = new List<LocalItem>();
-
-        public AdbServer adbServer = new AdbServer();
-        public AdbClient adbClient = new AdbClient();
 
         private bool initialized = false;
         public bool pruning = false;//maps without metadata should be deleted
@@ -130,6 +126,13 @@ namespace NoodleManagerX.Models
         public MainViewModel()
         {
             s_instance = this;
+            version = "V2.0.0";
+            settings = new Settings();
+            selectedTabIndex = TAB_MAPS;
+            currentPage = 1;
+            numberOfPages = 1;
+            searchText = "";
+            previewVolume = 50;
 
             Task.Run(async () =>
             {
@@ -462,23 +465,23 @@ namespace NoodleManagerX.Models
                 {
                     case TAB_MAPS:
                         maps.Clear();
-                        maps.AddRange(items.Where(x => x.itemType == ItemType.Map).Select(x => (MapItem)x));
+                        foreach (MapItem item in items.Where(x => x.itemType == ItemType.Map).Select(x => (MapItem)x)) maps.Add(item);
                         break;
                     case TAB_PLAYLISTS:
                         playlists.Clear();
-                        playlists.AddRange(items.Where(x => x.itemType == ItemType.Playlist).Select(x => (PlaylistItem)x));
+                        foreach (PlaylistItem item in items.Where(x => x.itemType == ItemType.Playlist).Select(x => (PlaylistItem)x)) playlists.Add(item);
                         break;
                     case TAB_STAGES:
                         stages.Clear();
-                        stages.AddRange(items.Where(x => x.itemType == ItemType.Stage).Select(x => (StageItem)x));
+                        foreach (StageItem item in items.Where(x => x.itemType == ItemType.Stage).Select(x => (StageItem)x)) stages.Add(item);
                         break;
                     case TAB_AVATARS:
                         avatars.Clear();
-                        avatars.AddRange(items.Where(x => x.itemType == ItemType.Avatar).Select(x => (AvatarItem)x));
+                        foreach (AvatarItem item in items.Where(x => x.itemType == ItemType.Avatar).Select(x => (AvatarItem)x)) avatars.Add(item);
                         break;
                     case TAB_MODS:
                         mods.Clear();
-                        mods.AddRange(items.Where(x => x.itemType == ItemType.Mod).Select(x => (ModItem)x));
+                        foreach (ModItem item in items.Where(x => x.itemType == ItemType.Mod).Select(x => (ModItem)x)) mods.Add(item);
                         modHandler.RefreshUI();
                         break;
                 }
@@ -582,10 +585,17 @@ namespace NoodleManagerX.Models
         {
             try
             {
-                OpenFolderDialog dialog = new OpenFolderDialog();
-                dialog.Directory = synthDirectory;
+                IStorageFolder startLocation = !String.IsNullOrEmpty(synthDirectory)
+                    ? await MainWindow.s_instance.StorageProvider.TryGetFolderFromPathAsync(synthDirectory)
+                    : null;
 
-                string directory = await dialog.ShowAsync(MainWindow.s_instance);
+                var folders = await MainWindow.s_instance.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+                {
+                    SuggestedStartLocation = startLocation,
+                    AllowMultiple = false
+                });
+
+                string directory = folders.FirstOrDefault()?.TryGetLocalPath();
 
                 if (!String.IsNullOrEmpty(directory))
                 {
@@ -883,7 +893,10 @@ namespace NoodleManagerX.Models
                         using (System.IO.StreamReader file = new System.IO.StreamReader(stream))
                         {
                             JsonSerializer serializer = new JsonSerializer();
-                            blacklist.AddRange((List<string>)serializer.Deserialize(file, typeof(List<string>)));
+                            foreach (string entry in (List<string>)serializer.Deserialize(file, typeof(List<string>)))
+                            {
+                                blacklist.Add(entry);
+                            }
                         }
                     }
                     foreach (GenericItem item in items)
@@ -920,7 +933,7 @@ namespace NoodleManagerX.Models
             });
         }
 
-        private void ClosingEvent(object sender, System.ComponentModel.CancelEventArgs e)
+        private void ClosingEvent(object sender, WindowClosingEventArgs e)
         {
             if (!closing)
             {

@@ -14,7 +14,7 @@ namespace NoodleManagerX.Models
         public static MapItem currentlyPlaying;
         private static YoutubeClient youtubeClient = new YoutubeClient();
         private const string regex = @"^.*((youtu\.be\/)|(v\/)|(\/u\/\w\/)|(embed\/)|(watch\?))\??v?=?([^#&?]*).*";
-        private static WaveOutEvent waveout;
+        private static WaveOut waveout;
 
         public static void Play(MapItem item)
         {
@@ -43,7 +43,7 @@ namespace NoodleManagerX.Models
                         var streamInfo = streamManifest.GetAudioOnlyStreams().OrderBy(x => x.Bitrate).FirstOrDefault();
 
                         using (var mf = new MediaFoundationReader(streamInfo.Url))
-                        using (waveout = new WaveOutEvent())
+                        using (waveout = new WaveOut())
                         {
                             waveout.Init(mf);
                             SetVolume(MainViewModel.s_instance.previewVolume);

@@ -5,16 +5,13 @@
 	  <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
 	  <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
 	  <PublishTrimmed>true</PublishTrimmed>
-	  <TrimMode>link</TrimMode>
+	  <TrimMode>partial</TrimMode>
 	  <IsTrimmed>true</IsTrimmed>
 	  <DebugType>embedded</DebugType>
 	  <Platforms>AnyCPU;x64</Platforms>
 	  <Nullable>enable</Nullable>
-	  <TargetFramework>net8.0-windows</TargetFramework>
+	  <TargetFramework>net10.0-windows</TargetFramework>
   </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="System.Security.Principal.Windows" Version="5.0.0" />
-  </ItemGroup>
 	<ItemGroup>
 		<RuntimeHostConfigurationOption Include="System.Globalization.Invariant" Value="true" />
 	</ItemGroup>

@@ -15,7 +15,7 @@ namespace NoodleManagerX.Models
         {
             if (!connected)
             {
-                var devices = MediaDevice.GetDevices();
+                var devices = MediaDeviceManager.Instance.GetDevices();
                 MainViewModel.Log(devices.Count() + " mtp devices connected");
                 foreach (MediaDevice d in devices)
                 {

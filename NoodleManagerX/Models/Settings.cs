@@ -1,16 +1,22 @@
 ﻿using ReactiveUI;
-using ReactiveUI.Fody.Helpers;
+using ReactiveUI.SourceGenerators;
 using System.Runtime.Serialization;
 
 namespace NoodleManagerX.Models
 {
     [DataContract]
-    class Settings : ReactiveObject
+    partial class Settings : ReactiveObject
     {
-        [Reactive][DataMember] public string synthDirectory { get; set; } = "";
-        [Reactive][DataMember] public bool allowConverts { get; set; } = false;
-        [Reactive][DataMember] public bool ignoreUpdates { get; set; } = false;
-        [Reactive][DataMember] public bool getBetas { get; set; } = false;
-        [Reactive][DataMember] public int previewVolume { get; set; } = 50;
+        [Reactive][DataMember] public partial string synthDirectory { get; set; }
+        [Reactive][DataMember] public partial bool allowConverts { get; set; }
+        [Reactive][DataMember] public partial bool ignoreUpdates { get; set; }
+        [Reactive][DataMember] public partial bool getBetas { get; set; }
+        [Reactive][DataMember] public partial int previewVolume { get; set; }
+
+        public Settings()
+        {
+            synthDirectory = "";
+            previewVolume = 50;
+        }
     }
 }

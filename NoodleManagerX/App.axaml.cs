@@ -18,6 +18,10 @@ namespace NoodleManagerX
                 desktop.MainWindow = new MainWindow();
             }
 
+#if DEBUG
+            this.AttachDeveloperTools();
+#endif
+
             base.OnFrameworkInitializationCompleted();
         }
     }
